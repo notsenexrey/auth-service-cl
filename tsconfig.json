@@ -1,0 +1,15 @@
+{
+	"compilerOptions": {
+		"module": "CommonJS",
+		"target": "ES6",
+		"rootDir": "../",
+		"baseUrl": ".",
+		"paths": {
+			"@cmp/*": ["./src/cmp/*"],
+			"@store/*": ["./src/store/*"],
+			"@http/*": ["./src/http/*"],
+		}
+	},
+	"exclude": ["node_modules"],
+	"include": ["**/*.js"]
+}
