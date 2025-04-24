@@ -13,7 +13,7 @@ const zAuth = create((set, get) => ({
 	},
 	dropToken: _ => {
 		localStorage.removeItem('accessToken');
-		setToken({ token: null });
+		set({ token: null });
 	}
 }));
 
