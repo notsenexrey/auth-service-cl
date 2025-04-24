@@ -8,6 +8,7 @@
 			"@cmp/*": ["./src/cmp/*"],
 			"@store/*": ["./src/store/*"],
 			"@http/*": ["./src/http/*"],
+			"@tool/*": ["./src/tool/*"],
 		}
 	},
 	"exclude": ["node_modules"],

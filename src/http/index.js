@@ -1,5 +1,6 @@
 import axios from "axios";
 import zAuth from "../store/auth";
+import time from '@tool/conv/time';
 
 const instance = axios.create({
 	baseURL: 'http://localhost:3030',
@@ -8,14 +9,9 @@ const instance = axios.create({
 });
 
 {
-	const options = {
-		hour: '2-digit',
-		minute: '2-digit',
-		second: '2-digit',
-	};
 	const pre = cfg => {
 		const token = zAuth.getState().token;
-		console.log(`[${new Date().toLocaleDateString('ru', options)}] Request ${cfg.method.toUpperCase()} ${cfg.baseURL}${cfg.url}`);
+		console.log(`[${time('full')}] Request ${cfg.method.toUpperCase()} ${cfg.baseURL}${cfg.url}`);
 		if (!token) return cfg;
 		cfg.headers.Authorization = 'Bearer ' + token;
 		return cfg;
