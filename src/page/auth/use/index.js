@@ -1,12 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import useInput from '@cmp/field/hooks/input';
 import loginFn from '@store/auth/query/login';
+import signupFn from '@store/auth/query/signup';
+import refreshFn from '@store/auth/query/refresh';
 import zAuth from '@store/auth';
 
 export default function useAuth() {
 	const [wait, setWait] = useState(false);
+	const [err, setError] = useState('');
 	const login = useInput();
 	const password = useInput();
+
+	useEffect(() => {
+		setError('');
+	}, [login.value, password.value]);
 
 	const submit = ev => {
 		setWait(true);
@@ -15,11 +22,40 @@ export default function useAuth() {
 		.then(res => {
 			console.log('авторизован');
 		})
-		.catch(e => console.log('err', e))
-		.finally(_ => setTimeout(() => {
-			setWait(false);
-		}, 1000));
+		.catch(e => {
+			console.log('err', e);
+			setError(e?.response?.data?.message ?? e.toString());
+		})
+		.finally(_ => setWait(false));
 	};
 
-	return {login, password, submit, wait}
+	const signup = ev => {
+		setWait(true);
+		ev.preventDefault();
+		signupFn(login.value, password.value)
+		.then(res => {
+			console.log('зарегистрирован');
+		})
+		.catch(e => {
+			console.log('err', e);
+			setError(e?.response?.data?.message ?? e.toString());
+		})
+		.finally(_ => setWait(false));
+	};
+
+	const refresh = ev => {
+		setWait(true);
+		ev.preventDefault();
+		refreshFn()
+		.then(res => {
+			console.log('токен обновлен');
+		})
+		.catch(e => {
+			console.log('err', e);
+			setError(e?.response?.data?.message ?? e.toString());
+		})
+		.finally(_ => setWait(false));
+	};
+
+	return {err, login, password, submit, signup, refresh, wait}
 };
