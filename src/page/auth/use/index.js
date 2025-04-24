@@ -3,6 +3,7 @@ import useInput from '@cmp/field/hooks/input';
 import loginFn from '@store/auth/query/login';
 import signupFn from '@store/auth/query/signup';
 import refreshFn from '@store/auth/query/refresh';
+import testFn from '@store/auth/query/test';
 import zAuth from '@store/auth';
 
 export default function useAuth() {
@@ -57,5 +58,18 @@ export default function useAuth() {
 		.finally(_ => setWait(false));
 	};
 
-	return {err, login, password, submit, signup, refresh, wait}
+	const test = ev => {
+		ev.preventDefault();
+		setWait(true);
+		testFn()
+		.then(res => {
+			console.log('test/ok', res)
+		})
+		.catch(e => {
+			console.log('test/error', e)
+		})
+		.finally(_ => setWait(false));
+	};
+
+	return {err, login, password, submit, signup, refresh, test, wait}
 };

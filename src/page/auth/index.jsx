@@ -5,7 +5,7 @@ import useForm from './use/index';
 import zAuth from '../../store/auth';
 
 export default function Auth() {
-	const {err, login, password, submit, signup, refresh, wait} = useForm();
+	const {err, login, password, submit, signup, refresh, test, wait} = useForm();
 	const token = zAuth(s => s.token);
 	return <form>
 		{err && <strong>Error: {err}<br/></strong>}
@@ -16,6 +16,7 @@ export default function Auth() {
 			<Button onClick={submit}>Log in</Button>
 			<Button onClick={signup}>Sign up</Button>
 			<Button onClick={refresh}>Refresh</Button>
+			<Button onClick={test}>Test</Button>
 		</div>
 	</form>
 };
