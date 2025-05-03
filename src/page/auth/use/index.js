@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import useInput from '@cmp/field/hooks/input';
 import loginFn from '@store/auth/query/login';
+import logoutFn from '@store/auth/query/logout';
 import signupFn from '@store/auth/query/signup';
 import refreshFn from '@store/auth/query/refresh';
 import testFn from '@store/auth/query/test';
-import zAuth from '@store/auth';
 
 export default function useAuth() {
 	const [wait, setWait] = useState(false);
@@ -22,6 +22,20 @@ export default function useAuth() {
 		loginFn(login.value, password.value)
 		.then(res => {
 			console.log('авторизован');
+		})
+		.catch(e => {
+			console.log('err', e);
+			setError(e?.response?.data?.message ?? e.toString());
+		})
+		.finally(_ => setWait(false));
+	};
+
+	const logout = ev => {
+		setWait(true);
+		ev.preventDefault();
+		logoutFn()
+		.then(res => {
+			console.log('разлогинен');
 		})
 		.catch(e => {
 			console.log('err', e);
@@ -71,5 +85,5 @@ export default function useAuth() {
 		.finally(_ => setWait(false));
 	};
 
-	return {err, login, password, submit, signup, refresh, test, wait}
+	return {err, login, logout, password, submit, signup, refresh, test, wait}
 };
