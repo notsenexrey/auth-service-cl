@@ -1,0 +1,23 @@
+.cmp-devices {
+    border: 1px solid black;
+    border-collapse: collapse;
+    & > thead > tr {
+        &:first-child {
+            text-align: center;
+            background-color: rgb(230, 200, 100);
+        }
+        &:last-child {
+            text-align: left;
+            background-color: rgb(230, 230, 150);
+        }
+    }
+    & > tbody > tr {
+        background-color: rgb(240, 240, 230);
+        &:nth-child(2) {
+            background-color: rgb(230, 230, 220);
+        }
+    }
+    & > :is(thead, tbody) > tr > :is(th, td) {    
+        border: 1px solid black;
+    }
+}
