@@ -30,7 +30,7 @@ export default function Devices() {
             </tr>
         </thead>
         <tbody>
-            {data.map(([device, lastActivity]) => <tr>
+            {data.map(([device, lastActivity], i) => <tr key={i}>
                 <td>{device ?? 'Unspecified'}</td>
                 <td>{conv('full', new Date(lastActivity))}</td>
             </tr>)}
