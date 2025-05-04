@@ -12,10 +12,10 @@ export default function Auth() {
 		<Field type='text' placeholder='Enter login' {...login} disabled={wait} />
 		<Field type='password' placeholder='Enter password' {...password} disabled={wait} />
 		<div className='inline'>
-			<Button onClick={submit}>Log in</Button>
+			{!token && <Button onClick={submit}>Log in</Button>}
+			{!token && <Button onClick={signup}>Sign up</Button>}
 			{token && <Button onClick={logout}>Log out</Button>}
-			<Button onClick={signup}>Sign up</Button>
-			<Button onClick={refresh}>Refresh</Button>
+			{token && <Button onClick={refresh}>Refresh</Button>}
 			<Button onClick={test}>Test</Button>
 		</div>
 	</form>
