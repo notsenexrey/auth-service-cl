@@ -1,39 +1,33 @@
 import './style.css';
-import devices from '@store/auth/query/devices';
-import zAuth from '@store/auth';
 import conv from '@tool/conv/time';
-import { useState, useEffect } from 'react';
+import Button from '@cmp/button';
+import useDevices from './hook';
 
 export default function Devices() {
-    const token = zAuth(s => s.token);
-    const [data, setData] = useState(false);
-    useEffect(() => {
-        setData(true);
-        if (!token) return;
-        devices()
-        .then(setData)
-        .catch(e => {
-            console.log('devices err', e);
-        });
-    }, [token]);
+    const [token, data, onClick] = useDevices();
     if (!token) return 'You have to be logged in to see the device list';
     if (data === true) return 'Loading data';
     if (data === false) return 'Loading failed';
     return <table className='cmp-devices'>
         <thead>
             <tr>
-                <th colSpan={2}>Active Devices</th>
+                <th colSpan={3}>Active Devices</th>
             </tr>
             <tr>
                 <th>Device</th>
                 <th>Last Activity</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
-            {data.map(([device, lastActivity], i) => <tr key={i}>
-                <td>{device ?? 'Unspecified'}</td>
-                <td>{conv('full', new Date(lastActivity))}</td>
-            </tr>)}
+            {data.map(([device, lastActivity, tokenId, current], i) => {
+                const deviceName = device ?? 'Unspecified';
+                return <tr className={current ? 'active' : null} key={i}>
+                    <td>{deviceName}</td>
+                    <td>{conv('full', new Date(lastActivity))}</td>
+                    <td><Button onClick={onClick(tokenId)}>Revoke</Button></td>
+                </tr>;
+            })}
         </tbody>
     </table>
 }

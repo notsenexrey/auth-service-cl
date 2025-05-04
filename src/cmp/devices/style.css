@@ -16,6 +16,10 @@
         &:nth-child(2) {
             background-color: rgb(230, 230, 220);
         }
+        &.active {
+            font-weight: bold;
+            background-color: rgb(173, 255, 148);
+        }
     }
     & > :is(thead, tbody) > tr > :is(th, td) {    
         border: 1px solid black;
