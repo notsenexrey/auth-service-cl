@@ -85,5 +85,19 @@ export default function useAuth() {
 		.finally(_ => setWait(false));
 	};
 
-	return {err, login, logout, password, submit, signup, refresh, test, wait}
+	const google = ev => {
+		ev.preventDefault();
+		setWait(true);
+		/*googleLogin()
+		.then(res => {
+			console.log('test/ok', res)
+		})
+		.catch(e => {
+			console.log('test/error', e)
+		})
+		.finally(_ => setWait(false));
+		*/
+	};
+
+	return {err, login, logout, google, password, submit, signup, refresh, test, wait}
 };
